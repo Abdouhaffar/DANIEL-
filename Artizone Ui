@@ -1,0 +1,69 @@
+import React, { useState, useEffect } from "react";
+
+// Single-file React component for the ARTIZONE landing page // Built with Tailwind classes (assumes Tailwind is available in the project) // Buttons navigate by updating window.location.hash (simple routing) // Language switching toggles RTL for Arabic and translates visible labels (minimal inline i18n)
+
+const translations = { ar: { appName: "ARTIZONE", btnArtisan: "أنا حرفي", btnFindArtisan: "إبحث عن حرفي", btnAdmin: "الإدارة", about: "من نحن", contact: "اتصل بنا", languages: "اللغات", }, fr: { appName: "ARTIZONE", btnArtisan: "Je suis artisan", btnFindArtisan: "Rechercher un artisan", btnAdmin: "Administration", about: "À propos", contact: "Contactez-nous", languages: "Langues", }, en: { appName: "ARTIZONE", btnArtisan: "I'm an Artisan", btnFindArtisan: "Find an Artisan", btnAdmin: "Administration", about: "About", contact: "Contact Us", languages: "Languages", }, };
+
+export default function ArtizoneLanding() { const [lang, setLang] = useState("ar"); const [dir, setDir] = useState("rtl");
+
+useEffect(() => { setDir(lang === "ar" ? "rtl" : "ltr"); document.documentElement.lang = lang; document.documentElement.dir = dir; }, [lang, dir]);
+
+const t = translations[lang] || translations.en;
+
+function navigate(path) { // Simple navigation for demo. Replace with React Router in a full app. window.location.hash = path; }
+
+return ( <div className={min-h-screen relative bg-cover bg-center} style={{ backgroundImage: "url('https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?auto=format&fit=crop&w=1600&q=80')" }} dir={dir}> {/* dark overlay */} <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/50" />
+
+{/* Top language selector */}
+  <div className="relative z-10 flex justify-end p-4 gap-2">
+    <div className="flex items-center gap-2 bg-white/10 rounded-xl p-1 backdrop-blur">
+      <span className="text-sm text-white/90 pr-2 hidden sm:inline">{t.languages}</span>
+      <button onClick={() => setLang('ar')} className={`px-3 py-1 rounded-lg ${lang==='ar' ? 'bg-white/70 text-gray-900' : 'bg-white/10 text-white'}`}>AR</button>
+      <button onClick={() => setLang('fr')} className={`px-3 py-1 rounded-lg ${lang==='fr' ? 'bg-white/70 text-gray-900' : 'bg-white/10 text-white'}`}>FR</button>
+      <button onClick={() => setLang('en')} className={`px-3 py-1 rounded-lg ${lang==='en' ? 'bg-white/70 text-gray-900' : 'bg-white/10 text-white'}`}>EN</button>
+    </div>
+  </div>
+
+  {/* Main content */}
+  <main className="relative z-10 flex flex-col items-center justify-center text-center mt-8 px-4">
+    {/* Logo (SVG worker icon inside a badge) */}
+    <div className="flex flex-col items-center mb-8">
+      <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="shadow-xl rounded-full bg-white/90 p-2">
+        <circle cx="60" cy="60" r="56" fill="#FBBF24" />
+        <g transform="translate(18,18) scale(0.6)" fill="#1F2937">
+          {/* hard-styled worker: helmet + shoulders */}
+          <path d="M42 4C30.954 4 22 12.954 22 24v6h40v-6C62 12.954 53.046 4 42 4z" />
+          <circle cx="42" cy="44" r="12" />
+          <path d="M6 82c0-18 30-18 36-18s36 0 36 18v6H6v-6z" />
+        </g>
+      </svg>
+
+      <h1 className="text-4xl sm:text-5xl font-extrabold text-white mt-4 drop-shadow">{t.appName}</h1>
+      <p className="text-white/90 text-lg mt-2 drop-shadow">التطبيق الأول للحرفيين في الجزائر</p>
+    </div>
+
+    {/* Vertical buttons */}
+    <div className="w-full max-w-xs flex flex-col gap-4">
+      <button onClick={() => navigate('/artisan')} className="py-3 rounded-2xl font-semibold shadow-lg bg-white/90 hover:scale-105 transform transition">{t.btnArtisan}</button>
+      <button onClick={() => navigate('/find')} className="py-3 rounded-2xl font-semibold shadow-lg bg-white/90 hover:scale-105 transform transition">{t.btnFindArtisan}</button>
+      <button onClick={() => navigate('/admin')} className="py-3 rounded-2xl font-semibold shadow-lg bg-white/90 hover:scale-105 transform transition">{t.btnAdmin}</button>
+    </div>
+  </main>
+
+  {/* Footer links */}
+  <footer className="absolute bottom-6 left-0 right-0 text-center z-10">
+    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-white/90">
+      <a href="#about" onClick={(e)=>{e.preventDefault(); navigate('/about')}} className="underline">{t.about}</a>
+      <a href="#contact" onClick={(e)=>{e.preventDefault(); navigate('/contact')}} className="underline">{t.contact}</a>
+    </div>
+  </footer>
+
+  {/* Small accessibility helper: announce hash changes (simple) */}
+  <HashRouterAnnouncer />
+</div>
+
+); }
+
+// Small component that announces current hash for screen-readers and keeps focusable live region. function HashRouterAnnouncer(){ const [hash, setHash] = useState(window.location.hash || '#/'); useEffect(()=>{ function onHash(){ setHash(window.location.hash || '#/'); } window.addEventListener('hashchange', onHash); return ()=> window.removeEventListener('hashchange', onHash); },[]);
+
+return ( <div aria-live="polite" className="sr-only">{location ${hash}}</div> ); }
